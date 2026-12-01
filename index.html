@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUNROX TOOL — Download Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --card-hover: #1b212b;
+      --border: #252c38;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 span { color: var(--accent); }
+    .brand p { color: var(--muted); font-size: 14px; }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .stat-box .lbl { font-size: 12px; color: var(--muted); }
+
+    /* Latest Release Card */
+    .latest-card {
+      background: linear-gradient(145deg, #171c26, #11141a);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .latest-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .latest-meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .changelog {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      color: #d1d5db;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+
+    /* Search Bar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar h2 { font-size: 18px; font-weight: 600; }
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      width: 260px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* File List (Drive Style) */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .file-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+    .file-row:hover { background: var(--card-hover); border-color: #374151; }
+
+    .file-info { display: flex; align-items: center; gap: 14px; }
+    .file-icon {
+      width: 42px; height: 42px;
+      background: rgba(250, 204, 21, 0.1);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .file-name { font-weight: 600; font-size: 15px; word-break: break-all; }
+    .file-sub { font-size: 12px; color: var(--muted); }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .notice {
+      margin-top: 28px;
+      padding: 14px 18px;
+      background: rgba(250, 204, 21, 0.06);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .status-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>SUNROX <span>TOOL</span></h1>
+        <p>Official Cloud Download Center — ดาวน์โหลดตรงความเร็วสูง</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="num" id="stat-latest">-</div>
+          <div class="lbl">เวอร์ชันล่าสุด</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-downloads">0</div>
+          <div class="lbl">ยอดดาวน์โหลดรวม</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- เวอร์ชันล่าสุด -->
+    <div id="latest-container"></div>
+
+    <!-- คลังไฟล์ทั้งหมด -->
+    <div class="toolbar">
+      <h2>คลังไฟล์ทั้งหมด (All Versions)</h2>
+      <input type="text" id="search-box" class="search-input" placeholder="ค้นหาชื่อไฟล์ หรือเวอร์ชัน...">
+    </div>
+    <div id="file-list" class="file-list">
+      <div class="status-msg">กำลังโหลดรายการไฟล์จากเซิร์ฟเวอร์...</div>
+    </div>
+
+    <div class="notice">
+      <strong>หมายเหตุการติดตั้ง:</strong> หาก Windows SmartScreen แจ้งเตือนตอนเปิดไฟล์ .exe ให้กด <strong>More info</strong> แล้วเลือก <strong>Run anyway</strong> เนื่องจากเป็นโปรแกรมที่พัฒนาขึ้นเองโดยตรง
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // แก้ไข 2 บรรทัดนี้ให้ตรงกับ GitHub ของคุณ
+    // ==========================================
+    const CONFIG = {
+      username: "Nitthan", // ชื่อผู้ใช้ GitHub เช่น "sunrox-sunroxxx"
+      repo: "sunrox-tool-download"      // ชื่อ Repository ที่สร้างไว้
+    };
+
+    let allFiles = [];
+
+    function formatSize(bytes) {
+      if (bytes === 0) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString("th-TH", {
+        year: "numeric", month: "short", day: "numeric"
+      });
+    }
+
+    function getExt(filename) {
+      const parts = filename.split(".");
+      return parts.length > 1 ? parts.pop().toUpperCase().slice(0, 4) : "FILE";
+    }
+
+    function copyLink(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const oldText = btn.innerText;
+        btn.innerText = "คัดลอกแล้ว!";
+        btn.style.borderColor = "#22c55e";
+        btn.style.color = "#22c55e";
+        setTimeout(() => {
+          btn.innerText = oldText;
+          btn.style.borderColor = "";
+          btn.style.color = "";
+        }, 1800);
+      });
+    }
+
+    function renderFileList(files) {
+      const listEl = document.getElementById("file-list");
+      if (!files.length) {
+        listEl.innerHTML = `<div class="status-msg">ไม่พบไฟล์ที่ตรงกับการค้นหา</div>`;
+        return;
+      }
+
+      listEl.innerHTML = files.map(f => `
+        <div class="file-row">
+          <div class="file-info">
+            <div class="file-icon">${getExt(f.name)}</div>
+            <div>
+              <div class="file-name">${f.name}</div>
+              <div class="file-sub">เวอร์ชัน ${f.version} • ขนาด ${formatSize(f.size)} • อัปเดต ${formatDate(f.date)} • โหลดแล้ว ${f.downloads.toLocaleString()} ครั้ง</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="copyLink('${f.url}', this)">คัดลอกลิงก์</button>
+            <a class="btn btn-primary" href="${f.url}" download>ดาวน์โหลด</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadReleases() {
+      const listEl = document.getElementById("file-list");
+      const latestEl = document.getElementById("latest-container");
+
+      if (CONFIG.username === "YOUR_GITHUB_USERNAME") {
+        listEl.innerHTML = `<div class="status-msg">กรุณาแก้ไข <strong>username</strong> และ <strong>repo</strong> ในไฟล์ index.html ก่อนใช้งานครับ</div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${CONFIG.username}/${CONFIG.repo}/releases`);
+        if (!res.ok) throw new Error("ไม่พบ Repository หรือยังไม่ได้ตั้งเป็น Public");
+        const releases = await res.json();
+
+        if (!releases.length) {
+          listEl.innerHTML = `<div class="status-msg">ยังไม่มีไฟล์ใน Releases — ลองอัปโหลดเวอร์ชันแรกบน GitHub ได้เลยครับ</div>`;
+          return;
+        }
+
+        let totalDownloads = 0;
+        allFiles = [];
+
+        releases.forEach(rel => {
+          rel.assets.forEach(asset => {
+            totalDownloads += asset.download_count;
+            allFiles.push({
+              name: asset.name,
+              size: asset.size,
+              downloads: asset.download_count,
+              url: asset.browser_download_url,
+              version: rel.tag_name,
+              date: asset.updated_at
+            });
+          });
+        });
+
+        // อัปเดตสถิติ
+        document.getElementById("stat-latest").innerText = releases[0].tag_name;
+        document.getElementById("stat-downloads").innerText = totalDownloads.toLocaleString();
+
+        // แสดงการ์ดเวอร์ชันล่าสุด
+        const latest = releases[0];
+        const latestButtons = latest.assets.map(a => `
+          <a class="btn btn-primary" href="${a.browser_download_url}" download>
+            ดาวน์โหลด ${a.name} (${formatSize(a.size)})
+          </a>
+        `).join("");
+
+        latestEl.innerHTML = `
+          <div class="latest-card">
+            <div class="badge">LATEST RELEASE • ${latest.tag_name}</div>
+            <div class="latest-title">${latest.name || latest.tag_name}</div>
+            <div class="latest-meta">เผยแพร่เมื่อ ${formatDate(latest.published_at)}</div>
+            ${latest.body ? `<div class="changelog">${latest.body.replace(/</g, "<")}</div>` : ""}
+            <div class="actions">${latestButtons || '<span style="color:#9ca3af">ไม่มีไฟล์แนบในเวอร์ชันนี้</span>'}</div>
+          </div>
+        `;
+
+        renderFileList(allFiles);
+      } catch (err) {
+        listEl.innerHTML = `<div class="status-msg">เกิดข้อผิดพลาด: ${err.message}</div>`;
+      }
+    }
+
+    document.getElementById("search-box").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = allFiles.filter(f =>
+        f.name.toLowerCase().includes(q) || f.version.toLowerCase().includes(q)
+      );
+      renderFileList(filtered);
+    });
+
+    loadReleases();
+  </script>
+</body>
+</html>
